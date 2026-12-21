@@ -1,20 +1,29 @@
-# Text From Dad entry: one fixed one-liner.
-# Writes the line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt
-# outside the grader's container). Standard library only, deterministic.
+"""A text from dad, written as a one-liner entry.
 
-import os
+The comedy is dad logic applied to a router problem: unplug things
+at random, report back like it is a military operation, then wait
+for orders. The fridge and toaster have nothing to do with WiFi,
+and that confident irrelevance is the whole joke.
+"""
+
 from pathlib import Path
 
 LINE = "WiFi's down. I've unplugged the fridge and the toaster. Standing by for further instructions."
+OUTPUT = Path("/output/entry.txt")
 
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+def check(line: str) -> str:
+    # Keep dad's report to one line, like a real text message.
+    assert "\n" not in line, "entry must be a single line"
+    assert 0 < len(line) <= 140, "entry is empty or too long"
+    return line
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, "line must be 1-160 characters"
-    assert LINE.strip(), "line must not be only whitespace"
-    Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
-    Path(OUTPUT_DIR, "entry.txt").write_text(LINE, encoding="utf-8")
+    check(LINE)
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(LINE + "\n", encoding="utf-8")
+    print(LINE)
 
 
 if __name__ == "__main__":
